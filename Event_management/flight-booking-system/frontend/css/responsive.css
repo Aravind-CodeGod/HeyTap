@@ -1,0 +1,98 @@
+@media(max-width:1250px){
+ .metric{gap:var(--s);padding:var(--l);font-size:var(--font-size-caption)}
+ .metric .tile{width:30px;height:30px}
+ .hero{background-size:57% auto,cover}
+ .overview{grid-template-columns:minmax(0,1fr) 290px}
+ .board-row,.board-head{padding-inline:var(--m)}
+ .flight,.route{gap:var(--xs)}
+ .card h2{font-size:var(--subheading)}
+ .board-row{font-size:var(--font-size-caption)}
+ .rupee .trend{width:22%}
+}
+@media(max-width:1050px){
+ :root{--side:0px;--bar:66px}
+ aside{width:240px;visibility:hidden;transform:translateX(-100%);transition:transform var(--speed)}
+ .mobile,.open #shade{display:flex}
+ .open aside{transform:none;visibility:visible}
+ .open #shade{position:fixed;inset:0;background:rgb(16 24 40 / 45%);z-index:3}
+ .finder{width:auto}
+ .finder kbd{display:none}
+}
+@media(max-width:880px){
+ .overview{grid-template-columns:minmax(0,1fr)}
+ .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .metric{font-size:var(--font-size-body-md)}
+ .rupee strong{font-size:var(--font-size-heading-lg)}
+ .hero{background-position:right center;background-size:52% auto,cover;padding:var(--xl)}
+ .board-row,.board-head{padding-inline:var(--gap)}
+ .summary{display:grid;grid-template-columns:1fr 1fr}
+ .summary header{grid-column:1/-1}
+ .donut{grid-row:2/6}
+ .legend{grid-column:2}
+}
+@media(max-width:720px){
+ :root{--pad:14px;--gap:14px;--card:14px}
+ .top{gap:var(--s)}
+ .crumb{font-size:0;gap:0}
+ .crumb strong{font-size:var(--font-size-body-md)}
+ .crumb svg,.finder span{display:none}
+ .finder{padding:0;border:none;background:none;width:32px;justify-content:center;color:var(--ink)}
+ .hero{background-size:52% auto,cover;background-position:right 12px,center}
+ .hero h1{font-size:var(--font-size-heading-lg)}
+ .today{font-size:var(--font-size-caption)}
+ .heading{gap:var(--l)}
+ .toolbar select{flex:1 1 130px;max-width:100%}
+ .date{flex:auto;justify-content:space-between}
+ .fields{grid-template-columns:1fr}
+ .fields label{min-width:0}
+ .fields input,.fields select{width:100%}
+ .metrics{gap:var(--s)}
+ .metric{font-size:var(--font-size-caption);padding:var(--m);gap:var(--s)}
+ .trend{right:var(--m);bottom:var(--m)}
+ .metric strong{font-size:var(--font-size-heading-md)}
+ .rupee .trend{display:none}
+}
+@media(max-width:540px){
+ .hero{padding:var(--l);background-size:65% auto,cover;background-position:right -22px top 18px,center}
+ .hero h1{max-width:145px;margin-bottom:var(--xl);font-size:var(--font-size-heading-lg)}
+ .actions{gap:var(--s)}
+ .actions button{font-size:var(--font-size-body-md);padding-inline:var(--m);gap:var(--xs)}
+ .board-head{display:none}
+ .board-row{grid-template-columns:1fr auto;gap:var(--s);padding-block:var(--m)}
+ .board-row .route{grid-column:1;grid-row:2}
+ .board-row .badge,.board-row strong{justify-self:end}
+ .board-row strong{grid-area:1/2;font-size:var(--font-size-body-md)}
+ .board-row strong:after{content:" local";font-size:var(--font-size-caption);font-weight:400}
+ .flight{gap:var(--s)}
+ .summary{display:block}
+ .legend{padding-inline:var(--m)}
+ .metric{gap:6px}
+ .metric .tile{width:24px;height:24px}
+ .metric .icon{width:16px;height:16px}
+ .metric strong{margin-top:var(--xs)}
+ .demo{padding-inline:var(--s)}
+ dialog form{gap:var(--m)}
+}
+@media(max-width:390px){
+ .metric .tile,.top [data-action="activity"],.actions button .icon{display:none}
+ .metric{padding:var(--s)}
+ .actions button{padding:0 var(--s)}
+ .card h2{font-size:var(--font-size-body-lg)}
+}
+@media(max-width:760px){
+ .scroll table,.scroll tbody,.scroll tr{display:block;white-space:normal}
+ .scroll thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .scroll tr{padding:var(--m) var(--l)}
+ .scroll td[data-label]{display:flex;justify-content:space-between;align-items:center;text-align:right;gap:var(--m);padding:var(--xs) 0;overflow-wrap:anywhere}
+ .scroll td[data-label]::before{content:attr(data-label);color:var(--muted);font-size:var(--font-size-caption);flex:none}
+ .scroll .plain{min-height:var(--control)}
+ .scroll .flight{text-align:right}
+ .toolbar .search{flex-basis:100%}
+ .toolbar input,.toolbar select,dialog input,dialog select{font-size:var(--font-size-body-lg)}
+ .metric{align-content:space-between}
+}
+@media(min-width:1051px) and (max-width:1130px){
+ .metric{padding:var(--m)}
+ .metric .tile{width:24px;height:24px}
+ .rupee .trend{display:none}
+}

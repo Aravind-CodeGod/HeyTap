@@ -1,0 +1,144 @@
+/* Customer search, flexible dates and flight comparisons */
+.trip-types,.search-tools,.extra-leg,.fare-tools,.watched,#ranking button span,.fare-info summary{
+ display:flex;align-items:center;gap:var(--l)
+}
+.trip-types,.search-tools{gap:var(--xl)}
+.preferences label:has([name=count]){margin-left:auto}
+.preferences label:has([name=cabin]){margin-left:0}
+.booking-search{padding-bottom:var(--l)}
+.search-tools{margin-top:var(--m);flex-wrap:wrap}
+.search-tools .plain{min-height:38px}
+.search-tools .find{margin-left:auto}
+.extra-leg{border-bottom:1px solid var(--line);padding-block:var(--l)}
+.extra-leg label,.extra-leg>div{flex:1;min-width:0}
+.extra-leg>div{display:flex;align-items:center;justify-content:space-between}
+.extra-leg>div .icon{color:var(--blue)}
+.multi-first{grid-template-columns:2.6fr 1fr}
+.popular{margin-top:var(--xxl)}
+.site-header nav a[href="#saved"] span{
+ border-radius:var(--round);color:var(--white);background:var(--error);padding:1px 7px;font-size:var(--font-size-caption)
+}
+dialog:has(#calendar){width:min(680px,96vw)}
+#calendar .plain{width:var(--control);height:var(--control)}
+.month-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--xs);text-align:center;margin-block:var(--m)}
+.month-grid button{flex-direction:column;background:var(--tint);border-radius:var(--s);height:64px;gap:var(--xs)}
+.month-grid button small{color:inherit;font-weight:var(--font-weight-medium)}
+.month-grid button:disabled{background:var(--wash)}
+.month-grid button.low,.calendar-key{color:var(--success);background:color-mix(in srgb,var(--success) 10%,white)}
+.month-grid button:enabled:hover,.month-grid button[aria-pressed=true]:enabled{color:white;background:var(--blue)}
+.calendar-key{text-align:center;font-weight:var(--font-weight-semibold);padding:var(--s);border-radius:var(--s)}
+#discover button strong{white-space:nowrap}
+.watched{padding:var(--gap);justify-content:space-between;flex-wrap:wrap}
+.watched div:first-child{flex:1;min-width:min(255px,100%)}
+.watched div>strong{font-size:var(--font-size-heading-md)}
+.watched p{color:var(--muted);margin-top:var(--s)}
+.watched .actions{justify-content:flex-end}
+.watched .primary .icon{order:1}
+.chosen a{margin-left:0}
+.chosen strong{margin-left:auto}
+.chosen .icon{width:16px;height:16px}
+.fare-tools{gap:var(--m)}
+.fare-tools .date-strip{flex:1;min-width:0}
+.fare-tools .plain{padding:var(--s);flex-shrink:0}
+.results .actions [aria-pressed=true]{background:var(--tint)}
+.result-grid{display:grid;grid-template-columns:224px minmax(0,1fr);gap:var(--gap);align-items:start}
+.result-grid .filters{display:grid;grid-template-columns:minmax(0,1fr);padding:var(--l);gap:var(--l)}
+.result-grid .filters label{min-width:0}
+.result-grid .filters input[type=range]{padding:0;margin:0;width:100%;accent-color:var(--blue);height:26px;cursor:pointer}
+.result-grid label:has(output){grid-template-columns:1fr auto;align-items:center}
+.result-grid output{color:var(--blue);font-weight:var(--font-weight-semibold)}
+.result-grid input[type=range]{grid-column:1/-1}
+#ranking{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--m)}
+#ranking:empty{display:none}
+#ranking button{display:grid;grid-template-columns:1fr auto;align-items:baseline;text-align:left;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:var(--l)}
+#ranking button[aria-pressed=true],#ranking button:hover{background:var(--tint);color:var(--blue);border-color:var(--blue)}
+#ranking button span{grid-column:1/-1;gap:var(--s)}
+#ranking button strong{font-size:var(--font-size-heading-md);letter-spacing:-.025em}
+#ranking .icon{width:17px;height:17px;color:var(--blue)}
+#found{color:var(--muted);font-size:var(--font-size-caption)}
+.results .stack>.heading label{display:flex;align-items:center;gap:var(--s)}
+.results .offer{column-gap:var(--l);padding-bottom:var(--m)}
+.results .segment{grid-template-columns:minmax(132px,1fr) 1.9fr}
+.fare-info{grid-column:1/-1;border-top:1px dashed var(--line);padding-top:var(--s);min-width:0}
+.fare-info summary{cursor:pointer;color:var(--blue);font-weight:var(--font-weight-medium);font-size:var(--font-size-caption);min-height:32px;gap:var(--s)}
+.fare-info summary:before{content:"+";font-size:var(--subheading)}
+.fare-info[open] summary:before{content:"−"}
+.fare-info summary span{margin-left:auto;color:var(--muted)}
+.fare-info>div:not(.segment){display:grid;grid-template-columns:1fr 1fr;gap:var(--l);padding:var(--l);background:var(--wash);border-radius:var(--radius);overflow-wrap:anywhere}
+.fare-info .segment{padding-block:var(--m)}
+.filter-toggle,.results [hidden]{display:none}
+.layover{grid-column:1/-1;border-radius:var(--s);padding:var(--s) var(--m);background:var(--ivory);color:var(--warning);font-size:var(--font-size-caption)}
+@media(max-width:1100px){
+ .results .segment{grid-template-columns:1fr}
+ .result-grid{grid-template-columns:205px minmax(0,1fr)}
+ #ranking button{grid-template-columns:1fr;gap:var(--xs);padding:var(--m)}
+ .site-header nav{gap:var(--l)}
+ .site-header .logo{margin-right:0}
+}
+@media(max-width:920px){
+ .site-header{gap:var(--m)}
+ .site-header nav{gap:var(--s)}
+ .result-grid{grid-template-columns:minmax(0,1fr)}
+ .result-grid .filters{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--m)}
+ .result-grid .filters .heading{grid-row:2}
+ .results .segment{grid-template-columns:1fr 2fr}
+ .multi-first{grid-template-columns:1fr}
+ .preferences{column-gap:var(--s)}
+ .trip-types{gap:var(--m)}
+ .extra-leg{gap:var(--s)}
+ .extra-leg>div{flex:.7}
+}
+@media(max-width:760px){
+ .site-header nav{justify-content:space-between;gap:var(--xs)}
+ .site-header nav a{flex:auto;white-space:nowrap;padding-inline:0;gap:var(--xs)}
+ .site-header .logo{margin:0}
+ .results .segment{grid-template-columns:minmax(0,1fr)}
+ .result-grid .filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .result-grid .filters .heading{grid-area:1/1}
+ .fare-tools{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+ .fare-tools .plain{justify-self:end}
+ .extra-leg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
+ .extra-leg .plain{grid-column:3;grid-row:1}
+ .extra-leg label{grid-row:2}
+ .extra-leg>div{justify-content:flex-start;gap:var(--s)}
+ .extra-leg>div .icon{display:none}
+ .extra-leg>div:before{content:"From";color:var(--muted)}
+ .trip-types{width:100%}
+ .preferences label:has([name=count]){margin-left:0}
+ .search-tools .find{width:100%}
+ .search-tools{gap:var(--s) var(--l)}
+ .watched .actions{justify-content:flex-start}
+ .results .actions .secondary{font-size:var(--font-size-body-md)}
+ .filter-toggle{display:flex}
+ .filter-toggle[aria-expanded=false]+.filters{display:none}
+ .filter-toggle[aria-expanded=true] .icon{transform:rotate(180deg)}
+}
+@media(max-width:560px){
+ .trip-types{grid-column:1/-1;justify-content:space-between;gap:var(--xs)}
+ .search-tools{gap:var(--s);justify-content:space-between}
+ .search-tools .plain{font-size:var(--font-size-caption);gap:var(--xs)}
+ .site-header nav a{font-size:var(--font-size-caption)}
+ .site-header nav .icon{width:15px;height:15px}
+ .site-header nav a[href="#saved"] span{padding:0 4px}
+ .result-grid .filters{padding:var(--m)}
+ .result-grid .filters select{padding-inline:var(--xs);font-size:var(--font-size-body-md)}
+ #ranking{gap:var(--xs)}
+ #ranking button{padding:var(--s);font-size:var(--font-size-caption)}
+ #ranking button strong{font-size:var(--font-size-body-lg)}
+ #ranking .icon{display:none}
+ .month-grid{gap:2px}
+ .month-grid button{height:52px}
+ .month-grid button small{font-size:clamp(9px,2.5vw,12px);letter-spacing:-.05em}
+ dialog:has(#calendar){padding:var(--s)}
+ .fare-info>div:not(.segment){grid-template-columns:1fr}
+ .results .actions{gap:var(--s)}
+ .results .actions .secondary{padding-inline:var(--s);font-size:var(--font-size-caption)}
+ .extra-leg select,.extra-leg input{padding-inline:var(--xs)}
+}
+@media(max-width:390px){
+ .site-header nav .icon,.search-tools .plain .icon{display:none}
+ .extra-leg>div{font-size:var(--font-size-caption)}
+ .result-grid label:has(output){grid-template-columns:1fr}
+ .results .actions .icon{display:none}
+ .fare-info summary{gap:var(--xs)}
+}

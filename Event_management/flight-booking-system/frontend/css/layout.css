@@ -1,0 +1,26 @@
+aside{position:fixed;inset:0 auto 0 0;width:var(--side);display:flex;flex-direction:column;background:var(--white);border-right:1px solid var(--line);padding:0 var(--l);overflow:auto;z-index:4}
+aside .logo{justify-content:flex-start;padding-left:var(--m);min-height:var(--bar)}
+nav small{letter-spacing:.11em;font-size:var(--font-size-caption);text-transform:uppercase;margin:var(--xxl) var(--l) var(--m);font-weight:var(--font-weight-semibold)}
+nav a,.account,.crumb,.top{display:flex;align-items:center;gap:var(--m)}
+nav a{color:var(--ink);border-radius:var(--radius);height:48px;padding:0 var(--l);margin-bottom:var(--xs)}
+nav a .icon{color:var(--muted)}
+nav a:hover{background:var(--wash)}
+nav [aria-current]{background:var(--tint);color:var(--blue);font-weight:var(--font-weight-bold)}
+nav [aria-current] .icon{color:inherit}
+.account{margin-top:auto;border-top:1px solid var(--line);padding:var(--xl) var(--s)}
+.account button{margin-left:auto;color:var(--muted)}
+.avatar{display:grid;place-items:center;width:40px;height:40px;background:var(--tint);color:var(--blue);border-radius:50%}
+.top{height:var(--bar);border-bottom:1px solid var(--line);margin-left:var(--side);background:var(--white);padding:0 var(--pad);gap:var(--gap)}
+.top .plain{color:var(--ink);width:36px}
+.top .plain .icon{width:21px;height:21px}
+.crumb{color:var(--muted)}
+.crumb strong{color:var(--ink)}
+.crumb .icon{width:16px}
+.finder{margin-left:auto;background:var(--wash);width:min(29vw,340px);justify-content:flex-start}
+kbd{margin-left:auto;padding:2px 6px;border:1px solid var(--line);background:var(--white);border-radius:6px}
+.mobile,#shade{display:none}
+main{margin-left:var(--side);padding:var(--gap) var(--pad) var(--xxl);display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap)}
+main>*{width:100%;max-width:1560px;margin-inline:auto}
+.login main{margin:0;min-height:100dvh;place-items:center;background:var(--blue) url(../assets/sky.svg) right top / min(80%,850px) auto no-repeat}
+.login section{padding:var(--xxl);max-width:410px}
+.login h1{font-size:var(--font-size-heading-lg);margin-top:var(--xl)}
